@@ -73,3 +73,23 @@ strong::first-letter {
  color: chocolate;
   font-family: Georgia, 'Times New Roman', Times, serif;
 }
+
+.colorPick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+}
+.colorPick button {
+  min-width: 30px ; 
+  min-height: 30px;
+
+}
+ h2 {
+  color: white;
+  font-size:x-large;
+  text-align: center;
+  margin: 20px auto;
+  
+}

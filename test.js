@@ -1,6 +1,15 @@
 let gridBtn = document.querySelector("#gridBtn");
 let gridDiv = document.querySelector(".gridBtn");
 
+let currentColor = "red";
+
+let pickColorButtons = document.querySelectorAll(".colorPick button");
+pickColorButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentColor = btn.style.backgroundColor;
+  });
+});
+
 gridBtn.addEventListener("click", () => {
   let input_field = document.createElement("input");
   input_field.type = "number";
@@ -18,8 +27,8 @@ gridBtn.addEventListener("click", () => {
       let box_width = 640 / inp;
       let box_height = 640 / inp;
 
-      input_field.remove() ; 
-      submitBtn.remove() ; 
+      input_field.remove();
+      submitBtn.remove();
 
       let old_boxes = document.querySelectorAll(".square");
       old_boxes.forEach(bax => bax.remove());
@@ -27,12 +36,12 @@ gridBtn.addEventListener("click", () => {
       let container = document.querySelector(".grid");
       for (let i = 1; i <= box_nb; i++) {
         let element = document.createElement("div");
-        element.style.backgroundColor="white"
+        element.style.backgroundColor = "white";
         element.style.width = box_width + "px";
         element.style.height = box_height + "px";
         element.classList.add("square");
         element.addEventListener("mousemove", () => {
-          element.style.backgroundColor = "red";
+          element.style.backgroundColor = currentColor;
         });
         container.appendChild(element);
       }
@@ -42,8 +51,8 @@ gridBtn.addEventListener("click", () => {
 
 let btn = document.querySelector(".btn");
 btn.addEventListener("click", () => {
-  let square = document.querySelectorAll(".square");
-  square.forEach(box => {
+  let squares = document.querySelectorAll(".square");
+  squares.forEach(box => {
     box.style.backgroundColor = "white";
   });
 });
